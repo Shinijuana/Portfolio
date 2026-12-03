@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Palmino Giovanni Cozza · Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a designer's portfolio, quiet and confident; the work speaks, text stays short.
+   IDEA: the printed A5 portfolio turned into a scroll: indigo chapter for Interaction, black for Playground.
+   PICTURE: the projects' own footage, playing in loops as you scroll past.
+   COLOUR and TYPE: indigo #241D63, black #0b0b0f, lilac #C9BFFF, violet #5B3FD0; Inter, as in the PDF.
+   LAYOUT: chapter bands; each project = text column + media grid; sticky section nav. */
+:root{color-scheme:dark;--ind:#241D63;--ind2:#1b1650;--blk:#0b0b0f;--lil:#C9BFFF;--vio:#7b63ff;--ink:#EEEcFA;--mut:#a9a4cc}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--blk);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--lil)}
+img,video{display:block;width:100%;height:100%;object-fit:cover;background:#000}
+nav{position:sticky;top:0;z-index:5;display:flex;gap:6px 22px;flex-wrap:wrap;align-items:center;padding:14px max(5vw,16px);background:rgba(11,11,15,.82);backdrop-filter:blur(10px);font-size:14px}
+nav b{margin-right:auto;font-weight:600;color:#fff}
+nav a{text-decoration:none;color:var(--ink);padding:6px 0}
+nav a:hover,nav a:focus-visible{color:var(--lil)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,96px) max(5vw,16px)}
+.ind{background:var(--ind)}.ind2{background:var(--ind2)}.blk{background:var(--blk)}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+.hero h1{font-size:clamp(48px,8vw,112px);line-height:1;letter-spacing:-.03em;margin:0;color:#fff;font-weight:600}
+.hero .role{color:var(--lil);font-size:20px;margin-top:14px}
+.hero p{font-size:20px;max-width:38em;margin:28px 0 0}
+.hero .media{aspect-ratio:16/10;border-radius:4px;overflow:hidden}
+.contact{margin-top:28px;font-size:15px;color:var(--mut);line-height:1.8}
+/* chapter opener */
+.chap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:end}
+.chap .n{font-size:clamp(120px,18vw,260px);font-weight:600;line-height:.8;color:var(--lil);letter-spacing:-.04em}
+.chap h2{font-size:clamp(32px,4vw,48px);margin:0;color:#fff;line-height:1.05}
+.chap .lead{font-size:20px;color:#fff;margin:10px 0 0;font-weight:500}
+.chap p{max-width:40em}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tags span{border:1px solid var(--lil);color:var(--lil);border-radius:20px;padding:4px 12px;font-size:13px}
+.toc{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:22px;font-size:15px}
+.toc a{text-decoration:none;color:#fff;border-bottom:1px solid rgba(201,191,255,.4)}
+.pg{background:var(--lil);color:#0b0b0f}
+.pg .chap .n,.pg .chap h2,.pg .chap .lead{color:#0b0b0f}
+.pg .toc a{color:#0b0b0f;border-bottom-color:rgba(11,11,15,.45)}
+.pg .toc a:hover,.pg .toc a:focus-visible{color:var(--ind)}
+.txt p b,.chap p b,.hero p b,#cv p b,#generative p b{color:var(--lil);font-weight:600}
+.pg .chap p b{color:#0b0b0f}
+/* project */
+.proj{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,56px);padding-block:clamp(40px,5vw,80px);border-top:1px solid rgba(255,255,255,.14)}
+.proj:first-of-type{border-top:0}
+.txt{position:sticky;top:84px;align-self:start}
+.kick{font-size:13px;color:var(--lil);margin-bottom:10px}
+.proj h3{font-size:clamp(30px,3.4vw,44px);line-height:1.05;margin:0;color:#fff;letter-spacing:-.02em}
+.sub{color:var(--lil);font-size:17px;margin:10px 0 18px}
+.txt p{margin:0 0 14px;font-size:16px}
+dl{margin:20px 0 0;font-size:14px;border-top:1px solid rgba(255,255,255,.18)}
+dl div{display:grid;grid-template-columns:90px minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.18)}
+dt{color:var(--mut)}dd{margin:0}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.links a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--lil);border-radius:22px;text-decoration:none;font-size:14px;color:#fff}
+.links a:hover,.links a:focus-visible{background:var(--lil);color:var(--ind)}
+.links a::before{content:"";width:0;height:0;border-left:8px solid currentColor;border-top:5px solid transparent;border-bottom:5px solid transparent}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;align-items:start}
+.vid video{object-fit:contain}
+.thumb{position:absolute;inset:0;z-index:1;transition:opacity .35s}
+.playing .thumb{opacity:0}
+.grid figure{margin:0;position:relative;overflow:hidden;border-radius:3px;background:#000}
+.grid figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 9px;font-size:13px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.72))}
+.w6{grid-column:span 6}.w4{grid-column:span 4}.w3{grid-column:span 3}.w2{grid-column:span 2}
+.r169{aspect-ratio:16/9}.r43{aspect-ratio:4/3}.r1{aspect-ratio:1}.r34{aspect-ratio:3/4}.r916{aspect-ratio:9/16}.rwide{aspect-ratio:2/1}
+.contain img{object-fit:contain;background:#fff}
+.vid::after{content:"";position:absolute;top:10px;right:10px;width:8px;height:8px;border-radius:50%;background:#ff4d6d;box-shadow:0 0 0 3px rgba(255,77,109,.25)}
+.zoomable{cursor:zoom-in}
+#lb{position:fixed;inset:0;z-index:50;background:rgba(5,5,9,.94);display:none;align-items:center;justify-content:center;padding:56px 64px}
+#lb.open{display:flex}
+#lb .stage{max-width:100%;max-height:100%;display:flex;align-items:center;justify-content:center}
+#lb img,#lb video{display:block;width:auto!important;height:auto!important;max-width:calc(100vw - 128px);max-height:calc(100vh - 112px);object-fit:contain;background:transparent}
+#lb button{position:absolute;min-width:44px;min-height:44px;border:1px solid rgba(201,191,255,.5);background:rgba(11,11,15,.6);color:#fff;border-radius:22px;font:500 15px Inter,sans-serif;cursor:pointer;padding:0 14px}
+#lb button:hover,#lb button:focus-visible{background:var(--lil);color:var(--ind)}
+#lb .x{top:14px;right:14px}#lb .pv{left:12px;top:50%;transform:translateY(-50%)}#lb .nx{right:12px;top:50%;transform:translateY(-50%)}
+#lb .cap{position:absolute;left:0;right:0;bottom:16px;text-align:center;font-size:14px;color:var(--mut);padding:0 70px}
+@media(max-width:600px){#lb{padding:56px 8px}#lb img,#lb video{max-width:calc(100vw - 16px);max-height:calc(100vh - 140px)}#lb .pv,#lb .nx{top:auto;bottom:44px;transform:none}}
+/* cv */
+.cv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px)}
+.cv h4{font-size:14px;color:var(--lil);margin:0 0 10px;font-weight:600}
+.cv ul{list-style:none;padding:0;margin:0}
+.cv li{padding:10px 0;border-top:1px solid rgba(255,255,255,.18);font-size:14.5px}
+.cv li b{display:block;color:#fff;font-weight:600;font-size:15px}
+.cv li span{color:var(--mut)}
+footer{padding:48px max(5vw,16px);display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:end;background:var(--ind)}
+footer .big{font-size:clamp(36px,5vw,60px);font-weight:600;color:#fff;line-height:1}
+footer small{display:block;max-width:60ch;color:var(--mut);font-size:12.5px;margin-top:16px}
+@media(max-width:900px){
+ .genhead{grid-template-columns:minmax(0,1fr)!important}
+ .hero,.proj{grid-template-columns:minmax(0,1fr)}
+ .txt{position:static}
+ .cv{grid-template-columns:minmax(0,1fr)}
+ .w4,.w3{grid-column:span 6}.w2{grid-column:span 3}
+}
+@media(max-width:600px){
+ .gen3{grid-template-columns:minmax(0,1fr)!important}
+ .chap{grid-template-columns:minmax(0,1fr)}.chap .n{font-size:110px}
+ .w2{grid-column:span 6}
+ nav a.hide{display:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav aria-label="Sections"><b>Palmino Giovanni Cozza</b><a href="#cv">CV</a><a href="#interaction">Interaction</a><a href="#playground">Playground</a><a href="#contact" class="hide">Contact</a></nav>
+
+<header class="band ind">
+ <div class="wrap hero">
+  <div>
+   <h1>Palmino Giovanni Cozza</h1>
+   <div class="role">Interaction Designer · Milan</div>
+   <p>I design experiences that live between physical space and digital media: <b>installations that read the body</b>, spaces that answer with <b>light, sound, projection and touch</b>, and the interfaces around them. <b>From concept to <b>hardware, software and set-up</b></b>.</p>
+   <div class="contact">palmino.cozza@gmail.com · +39 393 217 1622<br><a href="https://www.instagram.com/shinijuanasign/" target="_blank" rel="noopener">Instagram @shinijuanasign</a> · <a href="https://www.linkedin.com/in/palmino-giovanni-cozza-90974928b/" target="_blank" rel="noopener">LinkedIn</a></div>
+  </div>
+ </div>
+</header>
+
+<!-- ============ CV ============ -->
+<section id="cv" class="band ind" style="padding-top:0">
+ <div class="wrap">
+  <h2 style="font-size:clamp(32px,4vw,48px);margin:0 0 8px;color:#fff">Curriculum Vitae</h2>
+  <p style="max-width:44em;margin:0 0 36px">Interaction designer with a background in interior design. <b>Three years with D.O.S.</b> on projects for events, brands and institutions, <b>from concept to on-site set-up</b>.</p>
+  <div class="cv">
+   <div><h4>Experience</h4><ul>
+    <li><b>Interaction designer &amp; developer</b>D.O.S. Design Open Spaces, Milan · <span>2023 – today</span></li>
+    <li><b>Freelance designer</b>3D renders, brand identity, interactive design and AR · <span>2023 – today</span></li>
+    <li><b>Tutor</b>POLI.design Summer School for SAFA · <span>2025</span></li>
+    <li><b>Teaching assistant</b>Politecnico di Milano, Interior Design Studio 2 · <span>2023 – 2024</span></li>
+    <li><b>Interior design intern</b>Audace Design, Milan · <span>2023</span></li>
+   </ul></div>
+   <div><h4>Education</h4><ul>
+    <li><b>MSc Digital and Interaction Design</b>Politecnico di Milano · <span>2024 – 2026</span></li>
+    <li><b>Erasmus exchange</b>NTNU, Trondheim · <span>2025 – 2026</span></li>
+    <li><b>BSc Interior Design</b>Politecnico di Milano, 110/110 cum laude · <span>2020 – 2023</span></li>
+   </ul>
+   <h4 style="margin-top:24px">Languages</h4><ul>
+    <li><b>Italian</b>Mother tongue</li><li><b>English</b>Fluent · Cambridge B2 First, used daily</li>
+   </ul></div>
+   <div><h4>Skills</h4><ul>
+    <li><b>Real-time &amp; interaction</b>TouchDesigner, projection mapping, MediaPipe, Kinect, StreamDiffusion, audio analysis, OSC, MIDI</li>
+    <li><b>Physical computing</b>Arduino, Seeed XIAO ESP32, sensors, haptics, Muse EEG, 3D printing</li>
+    <li><b>AR &amp; web</b>model-viewer, WebXR, AR Quick Look, 8th Wall, landing pages</li>
+    <li><b>Design &amp; 3D</b>Figma, Blender, Marvelous Designer, V-Ray, Unity, Adobe Suite</li>
+    <li><b>Code</b>Python and JavaScript for prototypes, developed with AI support</li>
+   </ul></div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ 01 INTERACTION ============ -->
+<section id="interaction" class="band ind2">
+ <div class="wrap chap">
+  <div class="n">01</div>
+  <div>
+   <h2>Interaction</h2>
+   <div class="lead">Spaces that listen to the body.</div>
+   <p><b>Installations where the body is the interface</b>. Sensors, cameras and microphones read movement, gestures, heartbeat and sound, and the space answers with light, projection, sound and touch. Each project is followed from the concept to hardware, software and set-up.</p>
+   <div class="tags"><span>Sensors &amp; biometrics</span><span>TouchDesigner</span><span>Projection mapping</span><span>Real-time AI</span><span>AR and web</span><span>Physical computing</span></div>
+   <div class="toc"><a href="#limen">L.I.M.E.N.</a><a href="#mound">Symbiotic Data Mound</a><a href="#benatural">Be Natural Med</a><a href="#euipo">DesignEuropa Awards</a><a href="#ofiuco">Ofiuco</a><a href="#shaped">Shaped by Design</a></div>
+  </div>
+ </div>
+</section>
+
+<section class="band blk">
+<div class="wrap">
+
+ <article class="proj" id="limen">
+  <div class="txt">
+   <div class="kick">MSc thesis · 2026</div>
+   <h3>L.I.M.E.N.</h3>
+   <div class="sub">A liminal experience for bodily awareness</div>
+   <p>A <b>thirteen-minute path through three rooms</b> that read the visitor's body and answer with light, sound, projection and touch. Built around the three phases of a <b>rite of passage</b>: Separation, Threshold, Reaggregation.</p>
+   <p>The visitor wears an <b>EEG headband and two haptic wristbands</b>. Head movements, blinks, heartbeat and amount of movement are <b>read in real time</b>. First the room follows the body, <b>then it diverges</b>, then it <b>couples again at a different speed</b>.</p>
+   <dl><div><dt>Role</dt><dd>Solo project: concept, interaction design, hardware, software, set-up and testing</dd></div><div><dt>Tools</dt><dd>TouchDesigner, OSC, WLED, 3D printing</dd></div><div><dt>Hardware</dt><dd>Muse EEG headband, 3 projectors, speakers, LED strips, custom haptic wristbands</dd></div><div><dt>Context</dt><dd>Politecnico di Milano · EDME Lab, 2 days</dd></div></dl>
+  </div>
+  <div class="grid">
+   <figure class="w6 vid" style="aspect-ratio:1280/720"><video src="media/limen_monitor.mp4" muted loop playsinline preload="none" aria-label="Monitoring of the three rooms: camera feeds, visuals and live biometric data"></video><figcaption>Monitoring the three rooms: camera feeds, visuals and live biometric data</figcaption></figure>
+   <figure class="w6 r169"><img src="img/s31.jpg" alt="Room 3: concentric red circles projected around a visitor" loading="lazy"><figcaption>Room 3 · Reaggregation</figcaption></figure>
+   <figure class="w2" style="align-self:stretch"><img src="img/ragazzo.jpg" alt="Visitor with the EEG headband in Room 1" loading="lazy" style="position:absolute;inset:0"><figcaption>Room 1 · Separation</figcaption></figure>
+   <figure class="w4 r43" style="aspect-ratio:auto"><img src="img/s21.jpg" alt="Silhouette in front of the projector in Room 2" loading="lazy"><figcaption>Room 2 · Threshold</figcaption></figure>
+   <figure class="w3 r43"><img src="img/verde.jpg" alt="Green circles in Room 3" loading="lazy"></figure>
+   <figure class="w3 r43"><img src="img/blu.jpg" alt="Blue circles in Room 3" loading="lazy"></figure>
+   <figure class="w2 r34"><img src="img/br3_worn.jpg" alt="Haptic wristband worn" loading="lazy"><figcaption>Haptic wristband</figcaption></figure>
+   <figure class="w2 r34"><img src="img/br3_inside.jpg" alt="Inside the wristband: DRV2605L, XIAO ESP32-C3, motor" loading="lazy" style="object-position:68% 52%"><figcaption>DRV2605L · XIAO ESP32-C3</figcaption></figure>
+   <figure class="w2 r34 contain"><img src="img/plate1.jpg" alt="Wristband wiring diagram" loading="lazy"><figcaption>Wiring diagram</figcaption></figure>
+  </div>
+ </article>
+
+ <article class="proj" id="mound">
+  <div class="txt">
+   <div class="kick">Final Design Studio · 2026</div>
+   <h3>Symbiotic Data Mound</h3>
+   <div class="sub">An interactive narrative between inside and outside</div>
+   <p>A <b>living data centre</b> inspired by termite mounds. Inside, bodies become <b>thermal silhouettes</b> and <b>generate AI images in real time</b>; the more they move, the more the mound works, until it <b>overheats and shuts down</b>.</p>
+   <p>Outside, others turn <b>3D-printed knobs connected to Arduino</b> to send resources in. The two sides cannot see each other, yet they <b>depend on each other</b>.</p>
+   <dl><div><dt>Role</dt><dd>Set-up with the team; all the TouchDesigner software and the visuals. Concept by the group</dd></div><div><dt>Tools</dt><dd>TouchDesigner, StreamDiffusion, Arduino, 3D printing</dd></div><div><dt>Context</dt><dd>Politecnico di Milano · EDME Lab, 1 day</dd></div></dl>
+   <div class="links"><a href="https://drive.google.com/file/d/19lpKEoqq6ejN4hUnf5cMjS4_0hn6Ubr4/view">Watch the interaction</a><a href="https://drive.google.com/file/d/1Un-bjb1XDxNJ-AjyeOU_DvdhQ-sDcn_P/view">Resource behaviour</a></div>
+  </div>
+  <div class="grid">
+   <figure class="w6 vid" style="aspect-ratio:1280/358"><video src="media/mound_projection.mp4" muted loop playsinline preload="none" aria-label="Projection inside the mound, with the overall computation bar"></video><figcaption>Inside: thermal silhouette, trails and StreamDiffusion</figcaption></figure>
+   <figure class="w2 vid" style="aspect-ratio:480/848"><video src="media/mound_visitors.mp4" muted loop playsinline preload="none" aria-label="Visitors at the exhibition"></video><figcaption>At the exhibition</figcaption></figure>
+   <figure class="w4" style="aspect-ratio:1.13"><img src="img/leve.jpg" alt="3D-printed knobs outside the mound" loading="lazy"><figcaption>The knobs</figcaption></figure>
+   <figure class="w3 vid" style="aspect-ratio:960/600"><video src="media/mound_resources.mp4" muted loop playsinline preload="none" aria-label="External screen: resources grow as the knobs turn"></video><figcaption>Outside: resources grow as the knobs turn</figcaption></figure>
+   <figure class="w3" style="aspect-ratio:1.6"><img src="img/fds_iso.jpg" alt="Concept render of the mound" loading="lazy"><figcaption>Concept render</figcaption></figure>
+  </div>
+ </article>
+
+ <article class="proj" id="benatural">
+  <div class="txt">
+   <div class="kick">D.O.S. · Client project · 2025</div>
+   <h3>Be Natural Med</h3>
+   <div class="sub">A listening projection and holograms for an opening night</div>
+   <p>For the opening of the centre in Brescia, <b>three microphones</b> spread across the room picked up footsteps, chatter and ambient sound. Their <b>volume and frequency</b> <b>reshaped the particles</b> of a back-projected logo and brought up words about each area of the centre.</p>
+   <p>A <b>holographic fan</b> showed an animated emblem for each area, <b>rendered in Blender</b>.</p>
+   <dl><div><dt>Role</dt><dd>Design and implementation of the interactive experience: TouchDesigner projection, hologram renders, programming of the holographic fan. Visuals with D.O.S.</dd></div><div><dt>Tools</dt><dd>TouchDesigner, Blender, audio analysis</dd></div></dl>
+   <div class="links"><a href="https://drive.google.com/file/d/1dFOsO5we8wtP2k2u_QthC4GahtKploGs/view">Watch the interaction</a><a href="https://drive.google.com/file/d/1dH7zuQPTMHEa402yU0ceC_rHZy1Lv1m7/view">Watch the hologram</a></div>
+  </div>
+  <div class="grid">
+   <figure class="w3 vid" style="aspect-ratio:400/708"><video src="media/bn_td.mp4" muted loop playsinline preload="none" aria-label="TouchDesigner output"></video><figcaption>Particles and words</figcaption></figure>
+   <figure class="w3 vid" style="aspect-ratio:480/848"><video src="media/bn_hologram.mp4" muted loop playsinline preload="none" aria-label="Holographic fan in the venue"></video><figcaption>Holographic fan</figcaption></figure>
+  </div>
+ </article>
+
+ <article class="proj" id="euipo">
+  <div class="txt">
+   <div class="kick">D.O.S. · EUIPO · 2025</div>
+   <h3>DesignEuropa Awards 2025</h3>
+   <div class="sub">The six finalists, in augmented reality</div>
+   <p>At the <b>Black Diamond in Copenhagen</b>, black plinths with a printed grid became bases for the <b>six finalists</b>. Scanning the QR code opened a web page and the product appeared on the plinth, <b>at real scale, with no app to install</b>.</p>
+   <dl><div><dt>Role</dt><dd>WebAR landing pages and optimisation of the 3D models</dd></div><div><dt>Tools</dt><dd>model-viewer, WebXR (ARCore), AR Quick Look, Blender</dd></div></dl>
+   <div class="links"><a href="https://designeuropa.designopenspaces.eu/EUIPO/bicinete.html">Try the AR page</a></div>
+  </div>
+  <div class="grid">
+   <figure class="w4" style="aspect-ratio:4/3"><img src="img/eu_1.jpg" alt="Visitors framing a finalist in AR" loading="lazy"></figure>
+   <figure class="w2" style="aspect-ratio:.66"><img src="img/eu_2.jpg" alt="Plinth with QR code" loading="lazy"><figcaption>Plinth and grid</figcaption></figure>
+   <figure class="w6 vid" style="aspect-ratio:480/272"><video src="media/eu_visitors.mp4" muted loop playsinline preload="none" aria-label="Visitors using the AR experience"></video><figcaption>At the Black Diamond</figcaption></figure>
+   <figure class="w2 vid" style="aspect-ratio:480/1040"><video style="object-fit:cover" src="media/eu_landing.mp4" muted loop playsinline preload="none" aria-label="Landing page: colour variants and real scale"></video><figcaption>Landing page</figcaption></figure>
+   <figure class="w2 vid" style="aspect-ratio:480/1040"><video style="object-fit:cover" src="media/eu_ar.mp4" muted loop playsinline preload="none" aria-label="The product placed in AR at real scale"></video><figcaption>Model in AR</figcaption></figure>
+   <figure class="w2" style="aspect-ratio:480/1040"><img src="img/eu_3.jpg" alt="Visitor framing a plinth" loading="lazy"></figure>
+  </div>
+ </article>
+
+ <article class="proj" id="ofiuco">
+  <div class="txt">
+   <div class="kick">D.O.S. · Courmayeur Design Week-end · 2026</div>
+   <h3>Ofiuco</h3>
+   <div class="sub">Il segno dimenticato · a constellation in a 360° web space</div>
+   <p>For a collective installation built on LeftLoft's <i>45 parole d'amore</i>, D.O.S. was given the word <b><i>Segno</i>, sign</b>. Ofiuco answers with the <b>forgotten thirteenth constellation</b> of the zodiac.</p><p>From a web page, the visitor enters a <b>360° starry sky</b> and explores it <b>just by moving the phone</b>. Each star of Ophiuchus opens a chapter of the <b>myth of Asclepius</b>, told through animated 3D figures in <b>wireframe and point clouds</b>, next to the star's real astronomical data.</p>
+   <dl><div><dt>Role</dt><dd>Web app: interfaces, interactions, animation of the 3D models. Concept by D.O.S.</dd></div></dl>
+   <div class="links"><a href="https://augmented.designopenspaces.eu/Saint-Seya/index.html">Try Ofiuco</a></div>
+  </div>
+  <div class="grid">
+   <figure class="w6" style="background:radial-gradient(120% 90% at 50% 0%,#16224a 0%,#070a16 70%);border-radius:4px;padding:clamp(20px,3vw,40px) clamp(14px,3vw,40px)">
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2vw,28px);align-items:center">
+     <div style="aspect-ratio:922/1930;border-radius:22px;overflow:hidden;border:3px solid #1f2a44;box-shadow:0 18px 40px rgba(0,0,0,.55);background:#000"><img src="img/of_start.jpg" alt="Ofiuco start page" loading="lazy"></div>
+     <div class="vid" style="position:relative;aspect-ratio:922/1930;border-radius:22px;overflow:hidden;border:3px solid #1f2a44;box-shadow:0 18px 40px rgba(0,0,0,.55);background:#000"><video style="object-fit:cover" src="media/of_app.mp4" muted loop playsinline preload="none" aria-label="Ofiuco web app in use: exploring the stars by moving the phone"></video></div>
+     <div style="aspect-ratio:922/1930;border-radius:22px;overflow:hidden;border:3px solid #1f2a44;box-shadow:0 18px 40px rgba(0,0,0,.55);background:#000"><img src="img/of_info.jpg" alt="Ofiuco info page: where the project comes from" loading="lazy"></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2vw,28px);margin-top:34px;font-size:13px;color:#5CD6E6;text-align:center"><span>Start</span><span>Moving the phone through the sky</span><span>Where it comes from</span></div>
+   </figure>
+   <figure class="w3" style="aspect-ratio:1968/804"><img src="img/of_marfik.jpg" alt="Marfik star chapter" loading="lazy"><figcaption>Marfik · the union with Epione</figcaption></figure>
+   <figure class="w3" style="aspect-ratio:1968/804"><img src="img/of_kappa.jpg" alt="Kappa Ophiuchi star chapter" loading="lazy"><figcaption>Kappa Ophiuchi · the mentor and the pupil</figcaption></figure>
+  </div>
+ </article>
+
+ <article class="proj" id="shaped">
+  <div class="txt">
+   <div class="kick">D.O.S. · Milan Design Week · 2024</div>
+   <h3>Shaped by Design</h3>
+   <div class="sub">ID-EXE · Milan as a Pixel City</div>
+   <p>Blue cubes, the <b>Pixel Activators</b>, were placed around Milan: framing them with a phone opened an <b>AR exhibition of artists and designers</b>, whose pieces could be rotated, scaled and moved.</p>
+   <dl><div><dt>Role</dt><dd>AR filters, optimisation of the artists' 3D models, generative graphics in TouchDesigner, preview video in Blender</dd></div></dl>
+   <div class="links"><a href="https://drive.google.com/file/d/11UonH4k1IXjkmo3-9XsjF-7QBpk5WMnW/view">Watch the preview</a></div>
+  </div>
+  <div class="grid">
+   <figure class="w2 vid" style="aspect-ratio:540/960"><video src="media/sbd_periferico.mp4" muted loop playsinline preload="none" aria-label="Peripheral Design preview video"></video><figcaption>Peripheral Design · Blender</figcaption></figure>
+   <figure class="w2" style="aspect-ratio:9/16"><img src="img/x-039-114.jpg" alt="Pixel Activator cube" loading="lazy"></figure>
+   <figure class="w2" style="aspect-ratio:9/16"><img src="img/x-039-113.jpg" alt="AR filter on site" loading="lazy"><figcaption>AR filter on site</figcaption></figure>
+  </div>
+ </article>
+
+</div>
+</section>
+
+<!-- ============ 02 PLAYGROUND ============ -->
+<section id="playground" class="band pg">
+ <div class="wrap chap">
+  <div class="n">02</div>
+  <div>
+   <h2>Playground</h2>
+   <div class="lead">Testing tools before they are needed.</div>
+   <p>Personal experiments, made to understand a tool by playing with it: <b>head and hand tracking, off-axis projection</b>, generative visuals that react to sound, <b>AI inside the loop</b>, 3D animation.</p>
+   <div class="toc"><a href="#player">Off-Axis Music Player</a><a href="#showcase">Off-Axis Showcase</a><a href="#particles">Particle Presence</a><a href="#generative">Slime · Walker · Boom</a><a href="#delirium">Delirium</a></div>
+  </div>
+ </div>
+</section>
+
+<section class="band blk">
+<div class="wrap">
+
+ <article class="proj" id="player">
+  <div class="txt">
+   <div class="kick">Personal project · 2026</div>
+   <h3>Off-Axis Music Player</h3>
+   <div class="sub">A room behind the screen</div>
+   <p>A webcam follows the head and the <b>room is redrawn from that point of view</b>, as if looking through a window. Hand tracking moves a cursor; <b>closing index and thumb is a click</b> on play, pause, previous and next.</p>
+   <p><b>Audio analysis drives the room</b>: the spectrum on the walls, circles on the mids, flashing lights, <b>colours that invert on the bass</b> while a 3D object grows into the space.</p>
+   <dl><div><dt>Tools</dt><dd>TouchDesigner, MediaPipe head and hand tracking, audio analysis</dd></div></dl>
+   <div class="links"><a href="https://drive.google.com/file/d/1bwOzS3Yna7I40oo57HKLbOL_462AXNgZ/view">Watch the video</a><a href="https://drive.google.com/file/d/1nrEBMu0MgapqrmJujK35ps43pOpqgkwf/view">Phone perspective</a></div>
+  </div>
+  <div class="grid">
+   <figure class="w6 vid" style="aspect-ratio:960/540"><video src="media/mp_player.mp4" muted loop playsinline preload="none" aria-label="The music player in use"></video></figure>
+   <figure class="w2" style="aspect-ratio:16/9"><img src="img/mp_shot1b.jpg" alt="Head position 1" loading="lazy"></figure>
+   <figure class="w2" style="aspect-ratio:16/9"><img src="img/mp_shot2.jpg" alt="Head position 2" loading="lazy"></figure>
+   <figure class="w2" style="aspect-ratio:16/9"><img src="img/mp_shot3.jpg" alt="Head position 3" loading="lazy"></figure>
+  </div>
+ </article>
+
+ <article class="proj" id="showcase">
+  <div class="txt">
+   <div class="kick">Personal project · 2026</div>
+   <h3>Off-Axis Showcase</h3>
+   <div class="sub">Two screens, one volume</div>
+   <p>The same principle taken off the flat screen. <b>Two displays at a right angle</b> form the sides of a showcase; each is redrawn with its own <b>off-axis projection from the tracked head</b>, and the images join at the corner into <b>one continuous volume</b>.</p>
+   <dl><div><dt>Tools</dt><dd>TouchDesigner, MediaPipe, 2 displays, webcam</dd></div></dl>
+   <div class="links"><a href="https://drive.google.com/file/d/1evtl7DtfPHje-gztwzvWESSL7JRmKEfW/view">Watch the video</a></div>
+  </div>
+  <div class="grid">
+   <div class="w2" style="display:flex;flex-direction:column;gap:8px">
+    <figure class="vid" style="aspect-ratio:480/864"><video src="media/vt_showcase.mp4" muted loop playsinline preload="none" aria-label="Walking around the showcase"></video><figcaption>Walking around it</figcaption></figure>
+    <figure style="aspect-ratio:3/4"><img src="img/vt2_v_left.jpg" alt="The showcase seen from the left" loading="lazy" style="object-position:50% 45%"></figure>
+   </div>
+   <figure class="w4" style="align-self:stretch"><img src="img/vt2_hero.jpg" alt="The showcase seen from the right" loading="lazy" style="position:absolute;inset:0;object-position:60% 30%"></figure>
+  </div>
+ </article>
+
+ <article class="proj" id="particles">
+  <div class="txt">
+   <div class="kick">Personal project · 2026</div>
+   <h3>Particle Presence</h3>
+   <div class="sub">A particle system that notices who is there</div>
+   <p>With nobody in front, the particles <b>drift on a noise field</b>. When the webcam detects a person, <b>the silhouette becomes a force</b>: particles move away from it, swirl around its edges and <b>leave trails behind every gesture</b>.</p>
+   <dl><div><dt>Tools</dt><dd>TouchDesigner, webcam</dd></div></dl>
+   <div class="links"><a href="https://drive.google.com/file/d/1BAHDhP1aTcxIgiwmHzVPbSxCOeoip3ve/view">Watch the video</a></div>
+  </div>
+  <div class="grid">
+   <figure class="w4 vid" style="aspect-ratio:640/640"><video src="media/pt_particles.mp4" muted loop playsinline preload="none" aria-label="Particles reacting to a silhouette"></video></figure>
+   <figure class="w2" style="aspect-ratio:1/2"><img src="img/ptv_002.jpg" alt="Idle state, noise only" loading="lazy"><figcaption>Idle · noise only</figcaption></figure>
+  </div>
+ </article>
+
+ <article id="generative" style="padding-block:clamp(40px,5vw,80px);border-top:1px solid rgba(255,255,255,.14)">
+  <div style="display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,56px);align-items:end;margin-bottom:32px" class="genhead">
+   <div><div class="kick">Generative visuals · 2024</div><h3 style="font-size:clamp(30px,3.4vw,44px);line-height:1.05;margin:0;color:#fff;letter-spacing:-.02em">Slime · Walker · Boom</h3></div>
+   <p style="margin:0;font-size:17px;max-width:42em">Three audio-reactive pieces built in TouchDesigner, with <b>Stable Diffusion rendering every frame</b>. Bodies and faces <b>react to the frequencies of a track</b>: fluid violet and cyan matter in Slime, an angelic figure breaking apart in Walker, red matter deforming the limbs in Boom.</p>
+  </div>
+  <div style="font-size:13px;color:var(--mut);margin:-16px 0 12px">Hover an image to play the video.</div>
+  <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px" class="gen3">
+   <figure style="margin:0"><div class="vid" style="position:relative;aspect-ratio:576/768;overflow:hidden;border-radius:3px;background:#000"><img class="thumb" src="img/gen_slime.jpg" alt="" loading="lazy"><video src="media/gen_slime.mp4" data-hover muted loop playsinline preload="none" aria-label="Slime, audio-reactive generative visual"></video></div><figcaption style="position:static;background:none;padding:12px 0 0;font-size:20px;font-weight:600;color:#fff">Slime</figcaption></figure>
+   <figure style="margin:0"><div class="vid" style="position:relative;aspect-ratio:576/768;overflow:hidden;border-radius:3px;background:#000"><img class="thumb" src="img/gen_walker.jpg" alt="" loading="lazy"><video src="media/gen_walker.mp4" data-hover muted loop playsinline preload="none" aria-label="Walker, audio-reactive generative visual"></video></div><figcaption style="position:static;background:none;padding:12px 0 0;font-size:20px;font-weight:600;color:#fff">Walker</figcaption></figure>
+   <figure style="margin:0"><div class="vid" style="position:relative;aspect-ratio:576/768;overflow:hidden;border-radius:3px;background:#000"><img class="thumb" src="img/gen_boom.jpg" alt="" loading="lazy"><video src="media/gen_boom.mp4" data-hover muted loop playsinline preload="none" aria-label="Boom, audio-reactive generative visual"></video></div><figcaption style="position:static;background:none;padding:12px 0 0;font-size:20px;font-weight:600;color:#fff">Boom</figcaption></figure>
+  </div>
+ </article>
+
+ <article class="proj" id="delirium">
+  <div class="txt">
+   <div class="kick">Animation and modelling · 2024</div>
+   <h3>Delirium</h3>
+   <p>A short film in progress, set in a <b>Milan subway car modelled from photos and measurements</b>. Characters with <b>screens instead of heads</b>; clothes simulated in Marvelous Designer.</p>
+  </div>
+  <div class="grid">
+   <figure class="w6 vid" style="aspect-ratio:848/408"><video src="media/delirium.mp4" muted loop playsinline preload="none" aria-label="Delirium teaser"></video><figcaption>Teaser</figcaption></figure>
+   <figure class="w3" style="aspect-ratio:1449/680"><img src="img/x-013-019.jpg" alt="Delirium: a figure with a TV for a head in the subway car" loading="lazy"></figure>
+   <figure class="w3" style="aspect-ratio:1449/680"><img src="img/x-013-021.jpg" alt="Delirium: TV-headed figure seated" loading="lazy"></figure>
+  </div>
+ </article>
+
+</div>
+</section>
+
+<footer id="contact">
+ <div><div class="big">Thank you.</div>
+ <small>I authorise the processing of my personal data pursuant to Legislative Decree 196/2003 and Article 13 of EU Regulation 2016/679 (GDPR).</small></div>
+ <div style="font-size:17px;line-height:1.8"><a href="mailto:palmino.cozza@gmail.com">palmino.cozza@gmail.com</a><br>+39 393 217 1622<br><a href="https://www.instagram.com/shinijuanasign/" target="_blank" rel="noopener">Instagram @shinijuanasign</a><br><a href="https://www.linkedin.com/in/palmino-giovanni-cozza-90974928b/" target="_blank" rel="noopener">LinkedIn</a><br>Milan, Italy</div>
+</footer>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="Media viewer"><div class="stage"></div><div class="cap"></div><button class="x" aria-label="Close">Close</button><button class="pv" aria-label="Previous">‹</button><button class="nx" aria-label="Next">›</button></div>
+<script>
+{
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const all=[...document.querySelectorAll('video')];
+ const hov=all.filter(v=>v.hasAttribute('data-hover'));
+ const vids=all.filter(v=>!v.hasAttribute('data-hover'));
+ const tryPlay=v=>{v.preload='auto';const p=v.play();if(p&&p.catch)p.catch(()=>{v.controls=true;});};
+ if(reduce){vids.forEach(v=>{v.controls=true;v.preload='metadata';});}
+ else if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>{for(const e of es){const v=e.target;
+   if(e.isIntersecting)tryPlay(v);else v.pause();}},{rootMargin:'120px 0px',threshold:.15});
+  vids.forEach(v=>io.observe(v));
+ } else vids.forEach(v=>{v.controls=true;});
+ for(const v of hov){
+  const box=v.parentElement;box.style.cursor='pointer';box.tabIndex=0;box.setAttribute('role','button');box.setAttribute('aria-label','Play '+(v.getAttribute('aria-label')||'video'));
+  v.addEventListener('playing',()=>box.classList.add('playing'));v.addEventListener('pause',()=>box.classList.remove('playing'));
+  box.addEventListener('mouseenter',()=>tryPlay(v));
+  box.addEventListener('mouseleave',()=>v.pause());
+  box.addEventListener('focus',()=>tryPlay(v));
+  box.addEventListener('blur',()=>v.pause());
+ }
+ /* lightbox */
+ const lb=document.getElementById('lb'),stage=lb.querySelector('.stage'),cap=lb.querySelector('.cap');
+ const items=[...document.querySelectorAll('article img, article video, header img, header video')].filter(m=>!m.classList.contains('thumb'));
+ let cur=-1,last=null;
+ const label=m=>{const f=m.closest('figure');const fc=f&&f.querySelector('figcaption');return (fc&&fc.textContent)||m.getAttribute('alt')||m.getAttribute('aria-label')||'';};
+ function show(i){
+  cur=(i+items.length)%items.length;const m=items[cur];stage.textContent='';
+  let el;
+  if(m.tagName==='VIDEO'){el=document.createElement('video');el.src=m.getAttribute('src');el.muted=true;el.loop=true;el.playsInline=true;el.controls=true;el.autoplay=true;const p=el.play();if(p&&p.catch)p.catch(()=>{});}
+  else{el=document.createElement('img');el.src=m.currentSrc||m.src;el.alt=m.alt||'';}
+  stage.appendChild(el);cap.textContent=label(m);
+ }
+ function open(i){last=document.activeElement;show(i);lb.classList.add('open');document.body.style.overflow='hidden';lb.querySelector('.x').focus();}
+ function close(){lb.classList.remove('open');stage.textContent='';document.body.style.overflow='';if(last&&last.focus)last.focus();}
+ items.forEach((m,i)=>{const par=m.parentElement;const box=m.closest('.vid')||(par.tagName==='DIV'&&par.closest('figure')?par:null)||m.closest('figure')||par;box.classList.add('zoomable');
+  box.addEventListener('click',e=>{if(e.target.closest('a'))return;const k=items.indexOf(box.querySelector('video,img:not(.thumb)'));open(k>=0?k:i);});});
+ lb.querySelector('.x').addEventListener('click',close);
+ lb.querySelector('.pv').addEventListener('click',e=>{e.stopPropagation();show(cur-1);});
+ lb.querySelector('.nx').addEventListener('click',e=>{e.stopPropagation();show(cur+1);});
+ lb.addEventListener('click',e=>{if(e.target===lb||e.target===stage)close();});
+ document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();else if(e.key==='ArrowLeft')show(cur-1);else if(e.key==='ArrowRight')show(cur+1);});
+}
+</script>
+</body>
+</html>
