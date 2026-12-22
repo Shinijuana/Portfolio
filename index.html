@@ -29,6 +29,12 @@ nav a:hover,nav a:focus-visible{color:var(--lil)}
 /* hero */
 .hero{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
 .hero h1{font-size:clamp(48px,8vw,112px);line-height:1;letter-spacing:-.03em;margin:0;color:#fff;font-weight:600}
+.top{position:relative;isolation:isolate;overflow:hidden;background:#0c0920;min-height:min(calc(100svh - 62px),920px);display:flex;align-items:center}
+.top .wrap{width:100%}
+.top .bgv{position:absolute;inset:0;z-index:-2;object-fit:cover;object-position:74% 50%;background:#0c0920;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000 52%,rgba(0,0,0,.55) 74%,rgba(0,0,0,.16) 90%,transparent 100%);mask-image:linear-gradient(180deg,#000 52%,rgba(0,0,0,.55) 74%,rgba(0,0,0,.16) 90%,transparent 100%)}
+section#cv.ind,#cv.ind{background:linear-gradient(180deg,#0c0920 0,#120e36 45%,#1b1650 100%);padding-top:clamp(48px,5vw,80px)}
+.top::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(12,9,32,.86) 0,rgba(12,9,32,.72) 38%,rgba(12,9,32,0) 66%)}
+.top h1{max-width:7.4em;font-size:clamp(48px,7vw,102px)}.top p{max-width:31em}
 .hero .role{color:var(--lil);font-size:20px;margin-top:14px}
 .hero p{font-size:20px;max-width:38em;margin:28px 0 0}
 .hero .media{aspect-ratio:16/10;border-radius:4px;overflow:hidden}
@@ -108,12 +114,23 @@ footer small{display:block;max-width:60ch;color:var(--mut);font-size:12.5px;marg
  nav a.hide{display:none}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (max-width:1100px){
+ .top{display:block;min-height:0;padding-top:50vw}
+ .top .bgv{height:70vw;object-position:88% 50%}
+ .top::after{background:linear-gradient(180deg,rgba(12,9,32,0) 0,rgba(12,9,32,0) 36vw,#0c0920 68vw)}
+}
+@media (max-width:760px){
+ .top{display:block;min-height:0;padding-top:74vw}
+ .top .bgv{height:104vw;object-position:97% 50%}
+ .top::after{background:linear-gradient(180deg,rgba(12,9,32,0) 0,rgba(12,9,32,0) 46vw,#0c0920 100vw)}
+}
 </style>
 </head>
 <body>
 <nav aria-label="Sections"><b>Palmino Giovanni Cozza</b><a href="#cv">CV</a><a href="#interaction">Interaction</a><a href="#playground">Playground</a><a href="#contact" class="hide">Contact</a></nav>
 
-<header class="band ind">
+<header class="band top">
+ <video class="bgv" src="media/hero_rings.mp4" poster="img/hero_rings.jpg" muted loop playsinline autoplay preload="auto" aria-hidden="true" tabindex="-1"></video>
  <div class="wrap hero">
   <div>
    <h1>Palmino Giovanni Cozza</h1>
@@ -125,7 +142,7 @@ footer small{display:block;max-width:60ch;color:var(--mut);font-size:12.5px;marg
 </header>
 
 <!-- ============ CV ============ -->
-<section id="cv" class="band ind" style="padding-top:0">
+<section id="cv" class="band ind">
  <div class="wrap">
   <h2 style="font-size:clamp(32px,4vw,48px);margin:0 0 8px;color:#fff">Curriculum Vitae</h2>
   <p style="max-width:44em;margin:0 0 36px">Interaction designer with a background in interior design. <b>Three years with D.O.S.</b> on projects for events, brands and institutions, <b>from concept to on-site set-up</b>.</p>
@@ -397,7 +414,8 @@ footer small{display:block;max-width:60ch;color:var(--mut);font-size:12.5px;marg
 <script>
 {
  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
- const all=[...document.querySelectorAll('video')];
+ const bgv=document.querySelector('.bgv');if(reduce){bgv.removeAttribute('autoplay');bgv.pause();}else{const p=bgv.play();if(p&&p.catch)p.catch(()=>{});new IntersectionObserver(e=>{if(e[0].isIntersecting){const q=bgv.play();if(q&&q.catch)q.catch(()=>{});}else bgv.pause();}).observe(bgv);}
+ const all=[...document.querySelectorAll('video:not(.bgv)')];
  const hov=all.filter(v=>v.hasAttribute('data-hover'));
  const vids=all.filter(v=>!v.hasAttribute('data-hover'));
  const tryPlay=v=>{v.preload='auto';const p=v.play();if(p&&p.catch)p.catch(()=>{v.controls=true;});};
@@ -417,7 +435,7 @@ footer small{display:block;max-width:60ch;color:var(--mut);font-size:12.5px;marg
  }
  /* lightbox */
  const lb=document.getElementById('lb'),stage=lb.querySelector('.stage'),cap=lb.querySelector('.cap');
- const items=[...document.querySelectorAll('article img, article video, header img, header video')].filter(m=>!m.classList.contains('thumb'));
+ const items=[...document.querySelectorAll('article img, article video, header img, header video')].filter(m=>!m.classList.contains('thumb')&&!m.classList.contains('bgv'));
  let cur=-1,last=null;
  const label=m=>{const f=m.closest('figure');const fc=f&&f.querySelector('figcaption');return (fc&&fc.textContent)||m.getAttribute('alt')||m.getAttribute('aria-label')||'';};
  function show(i){
